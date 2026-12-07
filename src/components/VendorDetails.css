@@ -324,3 +324,52 @@
     margin-top: 18px;
   }
 }
+
+
+/* =====================================
+   LUXURY WEDDING NUMBER FONT
+   Signature + Popular Selections
+===================================== */
+
+/* Signature Collection Numbers */
+.vd-signature-number {
+  font-family: 'Playfair Display', serif !important;
+  font-size: 42px !important;
+  font-weight: 500 !important;
+  font-style: italic !important;
+  letter-spacing: 2px !important;
+  color: #E58833;
+}
+
+/* Popular Selections Numbers */
+.vd-menu-item small {
+  font-family: 'Playfair Display', serif !important;
+  font-size: 17px !important;
+  font-weight: 500 !important;
+  font-style: italic !important;
+  letter-spacing: 1.5px !important;
+  color: #E58833 !important;
+}
+
+/* NORMAL NUMBER FONT - VENDOR DETAILS */
+
+/* Signature Collection */
+.vd-page .vd-signature-number {
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-size: 38px !important;
+  font-weight: 500 !important;
+  font-style: normal !important;
+  letter-spacing: 0 !important;
+  font-variant-numeric: lining-nums tabular-nums !important;
+}
+
+/* Popular Selections */
+.vd-page .vd-menu-item small {
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  font-style: normal !important;
+  letter-spacing: 0 !important;
+  font-variant-numeric: lining-nums tabular-nums !important;
+}
+
