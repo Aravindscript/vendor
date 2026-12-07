@@ -769,3 +769,638 @@
   font-weight: 700 !important;
   font-style: normal !important;
 }
+
+
+/* =========================================
+   VK FEST HUB — QUOTE BOOKING
+   PREMIUM EDITION
+========================================= */
+
+.qp-page {
+  --qp-wine: #702b3b;
+  --qp-gold: #ac895c;
+  --qp-text: #35292d;
+  --qp-muted: #827873;
+  --qp-border: #e9e2da;
+  background: #faf9f6;
+}
+
+/* HEADER */
+
+.qp-top {
+  max-width: 1320px;
+  padding: 21px 40px;
+}
+
+.qp-top button {
+  transition: .2s ease;
+}
+
+.qp-top button:hover {
+  transform: translateX(-3px);
+}
+
+/* PAGE LAYOUT */
+
+.qp-layout {
+  max-width: 1320px;
+  padding: 35px 40px 75px;
+  grid-template-columns: minmax(0, 1fr) 335px;
+  gap: 60px;
+}
+
+/* INTRODUCTION */
+
+.qp-heading {
+  padding: 20px 0 38px;
+}
+
+.qp-heading h1 {
+  font-size: clamp(43px, 4.5vw, 60px);
+  line-height: 1.12;
+  letter-spacing: -1.4px;
+}
+
+.qp-heading > p {
+  max-width: 550px;
+  font-size: 13px;
+  line-height: 2;
+}
+
+/* PROGRESS */
+
+.qp-progress {
+  padding: 22px 25px;
+  border: 1px solid var(--qp-border);
+  box-shadow: 0 5px 20px rgba(45, 32, 26, .025);
+}
+
+.qp-progress-step span {
+  width: 34px;
+  height: 34px;
+  border: 1px solid #d9c9b2;
+  background: #faf7f2;
+  font-size: 12px;
+}
+
+.qp-progress-step.active span {
+  background: var(--qp-wine);
+  border-color: var(--qp-wine);
+}
+
+.qp-progress-step p {
+  font-size: 9px;
+  letter-spacing: .2px;
+}
+
+/* FORM CONTAINER */
+
+.qp-form {
+  padding: 38px;
+  border: 1px solid var(--qp-border);
+  box-shadow: 0 12px 40px rgba(40, 29, 22, .035);
+}
+
+.qp-section {
+  padding-bottom: 35px;
+  margin-bottom: 32px;
+}
+
+.qp-section-title {
+  gap: 16px;
+  margin-bottom: 26px;
+}
+
+.qp-section-title > span {
+  width: 36px;
+  height: 36px;
+  background: #faf6ef;
+  font-size: 14px;
+}
+
+.qp-section-title h2 {
+  font-size: 24px;
+  letter-spacing: -.3px;
+}
+
+.qp-section-title p {
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+/* FORM FIELDS */
+
+.qp-fields {
+  gap: 20px;
+}
+
+.qp-field {
+  gap: 9px;
+}
+
+.qp-field > span {
+  font-size: 11px;
+  letter-spacing: .1px;
+}
+
+.qp-field input,
+.qp-field select,
+.qp-field textarea {
+  min-height: 48px;
+  padding: 13px 14px;
+  background: #fdfcfb;
+  border: 1px solid #e5ded5;
+  border-radius: 3px;
+  font-family: inherit;
+  font-size: 12px;
+  transition: border-color .25s ease,
+              box-shadow .25s ease,
+              background .25s ease;
+}
+
+.qp-field input:hover,
+.qp-field select:hover,
+.qp-field textarea:hover {
+  border-color: #c9b59b;
+}
+
+.qp-field input:focus,
+.qp-field select:focus,
+.qp-field textarea:focus {
+  background: #fff;
+  border-color: #a7835d;
+  box-shadow: 0 0 0 3px rgba(167, 131, 93, .09);
+}
+
+/* MENU SELECTION */
+
+.qp-menu-group {
+  margin-bottom: 25px;
+}
+
+.qp-menu-group h3 {
+  font-size: 12px;
+  letter-spacing: .2px;
+  margin-bottom: 14px;
+}
+
+.qp-check-grid {
+  gap: 9px;
+}
+
+.qp-check-grid label {
+  min-height: 43px;
+  padding: 12px;
+  border-radius: 2px;
+  background: #fff;
+  font-size: 10px;
+  transition: .2s ease;
+}
+
+.qp-check-grid label:hover {
+  border-color: #c2a47c;
+  background: #fcf9f4;
+}
+
+.qp-check-grid label.selected {
+  background: #faf3f2;
+  border-color: var(--qp-wine);
+  color: var(--qp-wine);
+}
+
+/* REVIEW CARD */
+
+.qp-review {
+  padding: 27px;
+  background: #faf7f2;
+  border: 1px solid #e9dfd3;
+}
+
+.qp-review-heading {
+  margin-bottom: 25px;
+}
+
+.qp-review-icon {
+  width: 44px;
+  height: 44px;
+}
+
+.qp-review-heading h2 {
+  font-size: 23px;
+}
+
+.qp-review-grid {
+  gap: 12px;
+}
+
+.qp-review-grid > div {
+  padding: 16px;
+  background: #fff;
+  border: 1px solid #eee7df;
+}
+
+.qp-review-grid > div > span {
+  font-size: 9px;
+}
+
+.qp-review-grid strong {
+  font-size: 12px;
+}
+
+.qp-review-tags span {
+  padding: 8px 12px;
+  border-radius: 2px;
+  font-size: 10px;
+}
+
+/* TOTAL */
+
+.qp-review-total {
+  padding: 15px 0;
+}
+
+.qp-review-total strong {
+  font-size: 17px !important;
+  color: var(--qp-wine);
+}
+
+/* CONSENT */
+
+.qp-consent {
+  padding: 17px;
+  background: #faf8f4;
+  border: 1px solid #eee7de;
+}
+
+.qp-consent label {
+  font-size: 11px;
+  line-height: 1.9;
+}
+
+/* SUBMIT */
+
+.qp-submit {
+  min-height: 52px;
+  background: var(--qp-wine);
+  font-size: 12px;
+  letter-spacing: .3px;
+  transition: background .25s ease,
+              transform .25s ease,
+              box-shadow .25s ease;
+}
+
+.qp-submit:hover {
+  background: #4d202c;
+  transform: translateY(-2px);
+  box-shadow: 0 9px 20px rgba(112, 43, 59, .16);
+}
+
+/* SIDEBAR */
+
+.qp-sidebar {
+  top: 105px;
+}
+
+.qp-vendor-card {
+  padding: 29px;
+  border: 1px solid var(--qp-border);
+  box-shadow: 0 10px 30px rgba(40, 29, 22, .035);
+}
+
+.qp-vendor-monogram {
+  width: 70px;
+  height: 70px;
+  background: #f7f1e8;
+  border: 1px solid #d9c29d;
+  font-size: 23px;
+}
+
+.qp-vendor-card h3 {
+  font-size: 22px;
+}
+
+.qp-vendor-location {
+  font-size: 11px;
+}
+
+/* LIVE SUMMARY */
+
+.qp-live-summary {
+  padding: 25px;
+  border: 1px solid var(--qp-border);
+  box-shadow: 0 10px 30px rgba(40, 29, 22, .035);
+}
+
+.qp-live-title h3 {
+  font-size: 23px;
+}
+
+.qp-live-row {
+  padding: 3px 0;
+}
+
+.qp-live-row span {
+  font-size: 10px;
+}
+
+.qp-live-row strong {
+  font-size: 12px;
+}
+
+.qp-live-total {
+  padding: 19px;
+  background: #f5efe6;
+}
+
+.qp-live-total strong {
+  font-size: 23px !important;
+  color: var(--qp-wine);
+}
+
+/* WHATSAPP */
+
+.qp-whatsapp {
+  min-height: 62px;
+  padding: 13px 16px;
+  border-radius: 2px;
+  transition: .25s ease;
+}
+
+.qp-whatsapp:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 18px rgba(50, 90, 45, .08);
+}
+
+/* SUCCESS SCREEN */
+
+.qp-success {
+  padding: 65px 40px;
+  border: 1px solid var(--qp-border);
+  box-shadow: 0 20px 60px rgba(40, 29, 22, .05);
+}
+
+.qp-success-icon {
+  background: #f3eee5;
+}
+
+.qp-success h1 {
+  letter-spacing: -.7px;
+}
+
+.qp-success > p {
+  font-size: 13px;
+  line-height: 2;
+}
+
+/* FOCUS */
+
+.qp-page button:focus-visible,
+.qp-page input:focus-visible,
+.qp-page select:focus-visible,
+.qp-page textarea:focus-visible,
+.qp-page a:focus-visible {
+  outline: 2px solid var(--qp-gold);
+  outline-offset: 3px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .qp-layout {
+    padding: 25px;
+    gap: 30px;
+  }
+
+  .qp-sidebar {
+    top: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .qp-layout {
+    padding: 15px 15px 45px;
+  }
+
+  .qp-form {
+    padding: 23px 17px;
+  }
+
+  .qp-heading h1 {
+    font-size: 40px;
+  }
+
+  .qp-progress {
+    padding: 15px 10px;
+  }
+
+  .qp-review {
+    padding: 17px 13px;
+  }
+
+  .qp-review-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .qp-section-title h2 {
+    font-size: 21px;
+  }
+
+  .qp-success {
+    margin: 30px 15px;
+    padding: 40px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qp-page *,
+  .qp-page *::before,
+  .qp-page *::after {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
+
+
+/* =========================================
+   VK FEST HUB — CHAMPAGNE QUOTATION CARDS
+========================================= */
+
+/* SELECTED VENDOR CARD */
+
+.qp-vendor-card {
+  background: linear-gradient(
+    145deg,
+    #f8f0e3,
+    #eee0c9
+  ) !important;
+
+  border: 1px solid #d8c19b !important;
+
+  box-shadow:
+    0 12px 32px rgba(117, 84, 48, 0.10),
+    inset 0 1px 0 rgba(236, 195, 10, 0.7) !important;
+
+  border-radius: 45px;
+
+  transition:
+    transform .35s ease,
+    box-shadow .35s ease;
+}
+
+.qp-vendor-card:hover {
+  transform: translateY(-4px);
+
+  box-shadow:
+    0 18px 38px rgba(117, 84, 48, 0.15) !important;
+}
+
+.qp-vendor-card h3 {
+  color: #563b2a !important;
+}
+
+.qp-vendor-card > p {
+  color: #94734c !important;
+}
+
+.qp-card-label {
+  color: #987346 !important;
+}
+
+.qp-vendor-monogram {
+  background: #fffaf1 !important;
+  border-color: #c8a875 !important;
+  color: #8b6742 !important;
+}
+
+.qp-vendor-location {
+  color: #80694f !important;
+}
+
+.qp-sidebar-divider {
+  background: #ddc9a9 !important;
+}
+
+.qp-sidebar-line > svg {
+  color: #9a7548 !important;
+}
+
+.qp-sidebar-line span {
+  color: #80694f !important;
+}
+
+.qp-sidebar-line strong {
+  color: #563b2a !important;
+}
+
+
+/* PLAN YOUR CELEBRATION CARD */
+
+.qp-help {
+  background: linear-gradient(
+    145deg,
+    #f5ead8,
+    #ead9bd
+  ) !important;
+
+  border: 1px solid #d6bd96;
+
+  border-radius: 45px;
+
+  padding: 23px !important;
+
+  color: #563b2a !important;
+
+ box-shadow:
+    0 12px 32px rgba(117, 84, 48, 0.10),
+    inset 0 1px 0 rgba(236, 195, 10, 0.7) !important;
+
+  transition:
+    transform .35s ease,
+    box-shadow .35s ease;
+}
+
+.qp-help:hover {
+  transform: translateY(-4px);
+
+  box-shadow:
+    0 16px 35px rgba(117, 84, 48, 0.15);
+}
+
+.qp-help > svg {
+  color: #9a7548 !important;
+}
+
+.qp-help > strong {
+  color: #563b2a !important;
+  font-size: 19px !important;
+}
+
+.qp-help ol {
+  color: #765e49 !important;
+  line-height: 2.2 !important;
+}
+
+.qp-help p {
+  border-color: #d6bd96 !important;
+  color: #80694f !important;
+}
+
+
+/* QUOTATION BUTTON — PREMIUM GOLD */
+
+.qp-submit {
+  position: relative;
+
+  background: linear-gradient(
+    110deg,#650802
+   
+  ) !important;
+
+    background-size: 200% 100%;
+
+  color: #fff !important;
+
+  border: 1px solid #e6d8d8!important;
+
+  border-radius: 100px;
+
+  box-shadow:
+    0 6px 16px rgba(139, 103, 66, 0.18);
+
+  transition:
+    background-position .45s ease,
+    transform .25s ease,
+    box-shadow .25s ease !important;
+}
+
+.qp-submit:hover {
+  background-position: 100% 0;
+
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 12px 25px rgba(139, 103, 66, 0.28);
+
+  letter-spacing: .3px;
+}
+
+.qp-submit:active {
+  transform: translateY(1px) scale(.99);
+
+  box-shadow:
+    0 3px 8px rgba(139, 103, 66, 0.18);
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .qp-vendor-card,
+  .qp-help {
+    padding: 21px !important;
+  }
+
+  .qp-submit {
+    min-height: 52px;
+  }
+}
