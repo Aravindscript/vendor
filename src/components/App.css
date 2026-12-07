@@ -1,0 +1,153 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+:root{font-family:'DM Sans',sans-serif;color:#292522;background:#faf8f5;font-synthesis:none;text-rendering:optimizeLegibility}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-width:320px}
+button,input,select,textarea{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+.vk-module{--wine:#76283a;--wine-dark:#4b1726;--gold:#b78b4a;--ink:#292522;--muted:#817a73;--paper:#faf8f5;--line:#e9e1d8;background:var(--paper);min-height:100vh;color:var(--ink)}
+.vk-site-header{background:#fff;position:sticky;top:0;z-index:50;box-shadow:0 5px 24px #33251a0a}
+.vk-topline{height:29px;background:var(--wine-dark);color:#f7e9dd;padding:0 max(5vw,20px);display:flex;align-items:center;justify-content:space-between;font-size:10px;letter-spacing:1.4px}
+.vk-topline span:last-child{display:flex;align-items:center;gap:7px;letter-spacing:.3px}
+.vk-nav-wrap{height:76px;max-width:1280px;margin:auto;padding:0 30px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.vk-brand{display:flex;align-items:center;gap:10px;border:0;background:none;color:var(--wine-dark);cursor:pointer;text-align:left;padding:0}
+.vk-brand-mark{width:42px;height:42px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-family:'Playfair Display',serif;font-size:17px;color:var(--gold)}
+.vk-brand strong{display:block;font-size:14px;letter-spacing:2px}
+.vk-brand small{display:block;font-size:8px;letter-spacing:1.45px;margin-top:4px;color:#897d73}
+.vk-nav-links{display:flex;align-items:center;gap:34px;font-size:13px;font-weight:600;color:#5c514c}
+.vk-nav-links a:hover{color:var(--wine)}
+.vk-nav-cta{background:var(--wine);color:#fff;border-radius:4px;padding:12px 17px;display:flex;align-items:center;gap:9px;font-size:12px;font-weight:700;transition:.25s}
+.vk-nav-cta:hover{background:var(--wine-dark);transform:translateY(-2px)}
+.vk-site-footer{background:#261d1d;color:#eee4dc;margin-top:70px}
+.vk-footer-main{max-width:1200px;margin:auto;padding:55px 30px 42px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1.15fr;gap:44px}
+.vk-brand-footer{color:#fff}
+.vk-brand-footer small{color:#c0aaa0}
+.vk-footer-brand>p{max-width:280px;color:#bcaea7;font-size:12px;line-height:1.8;margin:20px 0}
+.vk-socials{display:flex;gap:10px}
+.vk-socials a{width:32px;height:32px;border:1px solid #59484a;border-radius:50%;display:grid;place-items:center;color:#d5b78c}
+.vk-socials svg{width:15px;height:15px}
+.vk-footer-main h4{font-size:12px;letter-spacing:1px;color:#d9b982;text-transform:uppercase;margin:8px 0 20px}
+.vk-footer-main>div:not(:first-child)>a{display:block;color:#c7bcb5;font-size:12px;margin:13px 0}
+.vk-footer-main a:hover{color:#fff}
+.vk-footer-main p{font-size:12px;color:#c7bcb5;line-height:1.7;display:flex;align-items:center;gap:8px}
+.vk-footer-main p svg{color:#d9b982;flex-shrink:0}
+.vk-footer-bottom{border-top:1px solid #493b3b;max-width:1200px;margin:auto;padding:18px 30px;display:flex;justify-content:space-between;color:#9e8f89;font-size:10px}
+.vk-page-enter{animation:vkFadeUp .45s ease both}
+@keyframes vkFadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){.vk-nav-wrap{height:68px;padding:0 17px}.vk-nav-links{display:none}.vk-nav-cta{padding:10px 12px;font-size:11px}.vk-footer-main{grid-template-columns:1fr 1fr;padding:38px 22px;gap:25px}.vk-footer-bottom{padding:16px 22px;gap:10px;flex-wrap:wrap}.vk-topline{padding:0 17px;font-size:8px;letter-spacing:.8px}}
+@media(max-width:430px){.vk-footer-main{grid-template-columns:1fr}.vk-brand strong{font-size:12px}.vk-brand-mark{width:38px;height:38px}}
+
+/* =================================
+   VK FEST HUB - GLOBAL COLOR THEME
+================================= */
+
+/* NAVBAR - DEEP MAROON */
+.vk-site-header {
+  background: #650802 !important;
+  box-shadow: 0 5px 24px rgba(101, 8, 2, 0.18);
+}
+
+.vk-topline {
+  background: #2c210b !important;
+  color: #FCF0D3 !important;
+}
+
+.vk-nav-wrap {
+  background: #650802 !important;
+}
+
+/* Navbar Brand */
+.vk-brand {
+  color: #FCF0D3 !important;
+}
+
+.vk-brand-mark {
+  border-color: #E58833 !important;
+  color: #E58833 !important;
+}
+
+.vk-brand small {
+  color: #F9DCAD !important;
+}
+
+/* Navbar Links */
+.vk-nav-links {
+  color: #FCF0D3 !important;
+}
+
+.vk-nav-links a {
+  color: #FCF0D3 !important;
+}
+
+.vk-nav-links a:hover {
+  color: #E58833 !important;
+}
+
+/* Let's Plan Button */
+.vk-nav-cta {
+  background: #E58833 !important;
+  color: #650802 !important;
+}
+
+.vk-nav-cta:hover {
+  background: #F5C485 !important;
+  color: #650802 !important;
+}
+
+
+/* =================================
+   FOOTER - WEDDING GOLD
+================================= */
+
+.vk-site-footer {
+  background: #E58833 !important;
+  color: #650802 !important;
+}
+
+.vk-footer-brand > p {
+  color: #650802 !important;
+}
+
+.vk-brand-footer {
+  color: #650802 !important;
+}
+
+.vk-brand-footer small {
+  color: #650802 !important;
+}
+
+.vk-footer-main h4 {
+  color: #650802 !important;
+}
+
+.vk-footer-main > div:not(:first-child) > a {
+  color: #650802 !important;
+}
+
+.vk-footer-main p {
+  color: #650802 !important;
+}
+
+.vk-footer-main p svg {
+  color: #650802 !important;
+}
+
+.vk-socials a {
+  border-color: #650802 !important;
+  color: #650802 !important;
+}
+
+.vk-socials a:hover {
+  background: #650802 !important;
+  color: #FCF0D3 !important;
+}
+
+.vk-footer-main a:hover {
+  color: #FCF0D3 !important;
+}
+
+.vk-footer-bottom {
+  border-top: 1px solid rgba(101, 8, 2, 0.35) !important;
+  color: #650802 !important;
+}
