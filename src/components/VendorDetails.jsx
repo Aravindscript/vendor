@@ -1,4 +1,3 @@
-
 import React from "react";
 import {
   ArrowLeft,
@@ -11,300 +10,317 @@ import {
   CalendarDays,
   CheckCircle2,
   Utensils,
-  Sparkles,
-  Gift,
-  Heart,
-  Package,
-  ChevronRight
+  Images,
+  MessageSquare,
+  UserRound,
+  ChevronRight,
+  ExternalLink
 } from "lucide-react";
 import "./VendorDetails.css";
 
 export default function VendorDetails({ vendor, onBack, onQuote }) {
-  const mapQuery = encodeURIComponent(vendor.map);
+  const mapText = vendor.map || vendor.address || vendor.location || "";
+  const mapQuery = encodeURIComponent(mapText);
+  const reviews = Array.isArray(vendor.reviewList)
+    ? vendor.reviewList
+    : Array.isArray(vendor.testimonials)
+      ? vendor.testimonials
+      : [];
 
-  const eventTypes = [
-    { icon: Heart, title: "Weddings", text: "Sweet selections for wedding celebrations." },
-    { icon: Gift, title: "Return Gifts", text: "Explore sweet boxes and gifting options." },
-    { icon: Sparkles, title: "Family Events", text: "Plan selections for your special gathering." },
-    { icon: Package, title: "Bulk Orders", text: "Discuss quantities and event requirements." }
+  const menuItems = Array.isArray(vendor.menu) ? vendor.menu : [];
+  const specialties = Array.isArray(vendor.specialties)
+    ? vendor.specialties
+    : [];
+
+  const navigation = [
+    { id: "vd-profile", label: "Profile", icon: UserRound },
+    { id: "vd-reviews", label: "Reviews", icon: MessageSquare },
+    { id: "vd-collections", label: "Collections", icon: Utensils },
+    { id: "vd-location", label: "Location", icon: MapPin },
+    { id: "vd-gallery", label: "Gallery", icon: Images }
   ];
+
+  const scrollToSection = (id) => {
+    document.getElementById(id)?.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  };
 
   return (
     <div className="vd-page">
+      {/* Keep your existing website navbar and footer outside this component. */}
 
-      {/* TOP NAVIGATION */}
       <div className="vd-topbar">
-        <button onClick={onBack}>
-          <ArrowLeft size={15} />
+        <button type="button" onClick={onBack}>
+          <ArrowLeft size={16} />
           Back to all vendors
         </button>
 
-        <span>
-          VENDOR PROFILE <b>/</b> {vendor.name.toUpperCase()}
-        </span>
+        <div className="vd-breadcrumb">
+          Vendor Listing <span>/</span> <strong>{vendor.name}</strong>
+        </div>
       </div>
 
-      {/* HERO */}
-      <section className="vd-hero">
-        <div className="vd-hero-photo">
-          <img src={vendor.gallery[0]} alt={vendor.name} />
-        </div>
-
-        <div className="vd-hero-shade" />
-
-        <div className="vd-hero-copy">
-          <div className="vd-pill">
-            <span />
-            VK FEST HUB SELECT
+      <div className="vd-shell">
+        <aside className="vd-sidebar">
+          <div className="vd-sidebar-vendor">
+            <div className="vd-avatar">
+              {vendor.gallery?.[0] ? (
+                <img src={vendor.gallery[0]} alt={vendor.name} />
+              ) : (
+                <span>{vendor.name?.charAt(0) || "V"}</span>
+              )}
+            </div>
+            <div>
+              <strong>{vendor.name}</strong>
+              <small>{vendor.category || "Wedding Vendor"}</small>
+            </div>
           </div>
 
-          <p className="vd-overline">
-            {vendor.category} · {vendor.years}
-          </p>
+          <div className="vd-sidebar-label">EXPLORE VENDOR</div>
 
-          <h1>{vendor.name}</h1>
+          <nav className="vd-side-nav" aria-label="Vendor details navigation">
+            {navigation.map(({ id, label, icon: Icon }, index) => (
+              <button
+                type="button"
+                key={id}
+                className={index === 0 ? "vd-side-link vd-side-link-active" : "vd-side-link"}
+                onClick={() => scrollToSection(id)}
+              >
+                <Icon size={17} />
+                <span>{label}</span>
+                <ChevronRight size={14} />
+              </button>
+            ))}
+          </nav>
 
-          <p className="vd-hero-tag">{vendor.tagline}</p>
-
-          <div className="vd-hero-rating">
-            <Star size={15} fill="currentColor" />
-            {vendor.rating}
-            <span>({vendor.reviews} guest reviews)</span>
+          <div className="vd-sidebar-help">
+            <div className="vd-help-icon"><ShieldCheck size={19} /></div>
+            <strong>Plan with confidence</strong>
+            <p>Connect with this vendor and discuss your celebration requirements.</p>
+            <button type="button" onClick={onQuote}>
+              Contact vendor <ArrowUpRight size={14} />
+            </button>
           </div>
+        </aside>
 
-          <button className="vd-hero-cta" onClick={onQuote}>
-            Plan an enquiry <ArrowUpRight size={16} />
-          </button>
-        </div>
-
-        <div className="vd-hero-bottom">
-          <span><MapPin size={15} />{vendor.location}</span>
-          <span><Clock3 size={15} />{vendor.hours}</span>
-        </div>
-      </section>
-
-      <div className="vd-layout">
-
-        <main className="vd-main">
-
-          {/* ABOUT */}
-          <section className="vd-section vd-about">
-            <div className="vd-section-kicker">A LITTLE ABOUT THEM</div>
-
-            <h2>
-              Made with care.
-              <br />
-              <em>Served with love.</em>
-            </h2>
-
-            <p>{vendor.description}</p>
-
-            <div className="vd-trust-row">
-              <span><ShieldCheck /> Vendor profile</span>
-              <span><CheckCircle2 /> Event enquiry support</span>
-              <span><Sparkles /> Celebration selections</span>
+        <main className="vd-content">
+          <section className="vd-welcome">
+            <div>
+              <div className="vd-eyebrow">VK FEST HUB <span>•</span> VENDOR PROFILE</div>
+              <h1>Discover {vendor.name}</h1>
+              <p>Everything you need to know before planning your celebration.</p>
             </div>
-          </section>
-
-          {/* SIGNATURE EXPERIENCE */}
-          <section className="vd-section">
-            <div className="vd-section-head">
-              <div>
-                <div className="vd-section-kicker">THE SIGNATURE COLLECTION</div>
-                <h2>
-                  Signature <em>experience</em>
-                </h2>
-              </div>
-              <Sparkles className="vd-head-icon" />
-            </div>
-
-            <p className="vd-intro">
-              Discover some of the special selections available from {vendor.name}.
-            </p>
-
-            <div className="vd-signature-grid">
-              {vendor.specialties.map((item, index) => (
-                <div className="vd-signature-card" key={item}>
-                  <div className="vd-signature-number">
-                    0{index + 1}
-                  </div>
-
-                  <div className="vd-signature-icon">
-                    {index % 2 === 0 ? <Utensils /> : <Sparkles />}
-                  </div>
-
-                  <h3>{item}</h3>
-
-                  <p>
-                    Explore this selection and include it in your event enquiry.
-                  </p>
-
-                  <button onClick={onQuote}>
-                    Enquire now <ArrowUpRight size={14} />
-                  </button>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* WHY CHOOSE */}
-          <section className="vd-section">
-            <div className="vd-section-head">
-              <div>
-                <div className="vd-section-kicker">YOUR CELEBRATION, YOUR WAY</div>
-                <h2>
-                  Plan with <em>confidence</em>
-                </h2>
-              </div>
-            </div>
-
-            <div className="vd-benefit-grid">
-              <div className="vd-benefit-card">
-                <ShieldCheck />
-                <h3>Vendor information</h3>
-                <p>
-                  Review the vendor profile, location and available details before enquiring.
-                </p>
-              </div>
-
-              <div className="vd-benefit-card">
-                <Utensils />
-                <h3>Menu selection</h3>
-                <p>
-                  Browse the listed specialities and popular menu items.
-                </p>
-              </div>
-
-              <div className="vd-benefit-card">
-                <CalendarDays />
-                <h3>Event planning</h3>
-                <p>
-                  Share your event date, guest count and requirements.
-                </p>
-              </div>
-            </div>
-          </section>
-
-          {/* EVENT SERVICES */}
-          <section className="vd-section">
-            <div className="vd-section-head">
-              <div>
-                <div className="vd-section-kicker">MADE FOR YOUR OCCASION</div>
-                <h2>
-                  Celebration <em>enquiries</em>
-                </h2>
-              </div>
-              <Heart className="vd-head-icon" />
-            </div>
-
-            <p className="vd-intro">
-              Tell the vendor what you are planning. Final availability and services can be discussed directly.
-            </p>
-
-            <div className="vd-event-grid">
-              {eventTypes.map(({ icon: Icon, title, text }) => (
-                <button
-                  className="vd-event-card"
-                  key={title}
-                  onClick={onQuote}
-                >
-                  <Icon />
-                  <span>
-                    <strong>{title}</strong>
-                    <small>{text}</small>
-                  </span>
-                  <ChevronRight />
-                </button>
-              ))}
-            </div>
-          </section>
-
-          {/* MENU */}
-          <section className="vd-section">
-            <div className="vd-section-head">
-              <div>
-                <div className="vd-section-kicker">A TASTE OF THE MENU</div>
-                <h2>
-                  Popular <em>selections</em>
-                </h2>
-              </div>
-              <Utensils className="vd-head-icon" />
-            </div>
-
-            <div className="vd-menu">
-              {vendor.menu.map((item, index) => (
-                <div className="vd-menu-item" key={item.name}>
-                  <span>
-                    <small>0{index + 1}</small>
-                    {item.name}
-                  </span>
-                  <strong>{item.price}</strong>
-                </div>
-              ))}
-            </div>
-
-            <p className="vd-menu-note">
-              Prices are indicative sample prices. Final pricing depends on quantity,
-              customisation and event date. Please confirm with the vendor.
-            </p>
-
-            <button className="vd-menu-cta" onClick={onQuote}>
-              Request menu quotation <ArrowUpRight size={15} />
+            <button className="vd-back-mobile" type="button" onClick={onBack}>
+              <ArrowLeft size={15} /> Vendors
             </button>
           </section>
 
-          {/* LOCATION */}
-          <section className="vd-section">
-            <div className="vd-section-head">
+          <section className="vd-hero-card" id="vd-profile">
+            <div className="vd-hero-image">
+              {vendor.gallery?.[0] && (
+                <img src={vendor.gallery[0]} alt={`${vendor.name} featured`} />
+              )}
+              <div className="vd-hero-overlay" />
+              <div className="vd-hero-copy">
+                <span className="vd-verified"><ShieldCheck size={14} /> VK FEST HUB SELECT</span>
+                <p className="vd-hero-category">
+                  {vendor.category || "Wedding Services"} {vendor.years ? `· ${vendor.years}` : ""}
+                </p>
+                <h2>{vendor.name}</h2>
+                <p className="vd-hero-tagline">{vendor.tagline}</p>
+                <div className="vd-rating-line">
+                  <Star size={16} fill="currentColor" />
+                  <strong>{vendor.rating || "New"}</strong>
+                  <span>{vendor.reviews || 0} guest reviews</span>
+                </div>
+                <button className="vd-primary-btn" type="button" onClick={onQuote}>
+                  Plan an enquiry <ArrowUpRight size={16} />
+                </button>
+              </div>
+            </div>
+            <div className="vd-hero-meta">
+              <div><MapPin size={16} /><span>{vendor.location || "Location not provided"}</span></div>
+              <div><Clock3 size={16} /><span>{vendor.hours || "Hours not provided"}</span></div>
+              {vendor.phone && <div><Phone size={16} /><span>{vendor.phone}</span></div>}
+            </div>
+          </section>
+
+          <section className="vd-section vd-profile-section">
+            <div className="vd-section-heading">
               <div>
-                <div className="vd-section-kicker">FIND THE SHOP</div>
-                <h2>
-                  Visit <em>the location</em>
-                </h2>
+                <span className="vd-section-kicker">GET TO KNOW THE VENDOR</span>
+                <h2>Vendor <em>profile</em></h2>
+              </div>
+              <UserRound className="vd-heading-icon" />
+            </div>
+            <p className="vd-description">
+              {vendor.description || "Contact this vendor to learn more about their services, experience and celebration packages."}
+            </p>
+            <div className="vd-trust-strip">
+              <span><ShieldCheck size={17} /> Vendor information</span>
+              <span><CheckCircle2 size={17} /> Enquiry support</span>
+              <span><CalendarDays size={17} /> Event planning</span>
+            </div>
+          </section>
+
+          <section className="vd-section" id="vd-reviews">
+            <div className="vd-section-heading">
+              <div>
+                <span className="vd-section-kicker">CUSTOMER FEEDBACK</span>
+                <h2>Guest <em>reviews</em></h2>
+              </div>
+              <MessageSquare className="vd-heading-icon" />
+            </div>
+
+            <div className="vd-review-summary">
+              <div className="vd-review-score">
+                <strong>{vendor.rating || "—"}</strong>
+                <div className="vd-stars" aria-label="Vendor rating">
+                  {[1, 2, 3, 4, 5].map((number) => (
+                    <Star key={number} size={15} fill="currentColor" />
+                  ))}
+                </div>
+                <small>Based on {vendor.reviews || 0} reviews</small>
+              </div>
+              <div className="vd-review-note">
+                <strong>Experiences matter.</strong>
+                <p>Read customer feedback and speak with the vendor about your event expectations.</p>
               </div>
             </div>
 
-            <div className="vd-address">
-              <MapPin />
-
-              <div>
-                <strong>{vendor.location}</strong>
-                <p>{vendor.address}</p>
+            {reviews.length > 0 ? (
+              <div className="vd-review-list">
+                {reviews.map((review, index) => (
+                  <article className="vd-review-card" key={review.id || index}>
+                    <div className="vd-review-card-top">
+                      <strong>{review.name || review.customer || "Guest"}</strong>
+                      <span><Star size={13} fill="currentColor" /> {review.rating || vendor.rating || "—"}</span>
+                    </div>
+                    <p>{review.comment || review.text || review.message}</p>
+                    {review.date && <small>{review.date}</small>}
+                  </article>
+                ))}
               </div>
+            ) : (
+              <div className="vd-empty-reviews">
+                <MessageSquare size={20} />
+                <div>
+                  <strong>Review details</strong>
+                  <p>Customer review comments will appear here when review data is added to this vendor.</p>
+                </div>
+              </div>
+            )}
+          </section>
 
+          <section className="vd-section" id="vd-collections">
+            <div className="vd-section-heading">
+              <div>
+                <span className="vd-section-kicker">EXPLORE WHAT THEY OFFER</span>
+                <h2>Signature <em>collections</em></h2>
+              </div>
+              <Utensils className="vd-heading-icon" />
+            </div>
+            <p className="vd-section-intro">
+              Browse the popular items and special selections offered by {vendor.name}.
+            </p>
+
+            {specialties.length > 0 && (
+              <div className="vd-collection-chips">
+                {specialties.map((item, index) => (
+                  <div className="vd-collection-chip" key={`${item}-${index}`}>
+                    <span>{index + 1}</span>{item}
+                  </div>
+                ))}
+              </div>
+            )}
+
+            <div className="vd-menu-heading">
+              <div>
+                <strong>Popular menu & collections</strong>
+                <small>{menuItems.length} listed selections</small>
+              </div>
+              <span><Utensils size={16} /> MENU</span>
+            </div>
+
+            {menuItems.length > 0 ? (
+              <div className="vd-menu-list">
+                {menuItems.map((item, index) => (
+                  <div className="vd-menu-item" key={item.name || index}>
+                    <div className="vd-menu-item-name">
+                      <span className="vd-menu-index">{String(index + 1).padStart(2, "0")}</span>
+                      <div>
+                        <strong>{item.name || item.title || item}</strong>
+                        {item.description && <small>{item.description}</small>}
+                      </div>
+                    </div>
+                    {item.price && <strong className="vd-menu-price">{item.price}</strong>}
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="vd-empty-collections">
+                <Utensils size={20} />
+                <p>Menu and collection items have not been added yet.</p>
+              </div>
+            )}
+
+            <p className="vd-menu-disclaimer">
+              Prices and availability may vary depending on quantity, customisation and event date.
+              Please confirm the final details directly with the vendor.
+            </p>
+            <button className="vd-outline-btn" type="button" onClick={onQuote}>
+              Enquire about collections <ArrowUpRight size={15} />
+            </button>
+          </section>
+
+          <section className="vd-section" id="vd-location">
+            <div className="vd-section-heading">
+              <div>
+                <span className="vd-section-kicker">FIND THE VENDOR</span>
+                <h2>Location & <em>directions</em></h2>
+              </div>
+              <MapPin className="vd-heading-icon" />
+            </div>
+            <div className="vd-location-card">
+              <div className="vd-location-pin"><MapPin size={20} /></div>
+              <div className="vd-location-copy">
+                <strong>{vendor.location || "Vendor location"}</strong>
+                <p>{vendor.address || vendor.map || "Full address has not been provided."}</p>
+              </div>
               <a
+                className="vd-map-link"
                 href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`}
                 target="_blank"
                 rel="noreferrer"
               >
-                Open map <ArrowUpRight size={15} />
+                Open Google Maps <ExternalLink size={14} />
               </a>
             </div>
-
-            <div className="vd-map">
-              <iframe
-                title={`${vendor.name} map`}
-                src={`https://www.google.com/maps?q=${mapQuery}&output=embed`}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                allowFullScreen
-              />
-            </div>
+            {mapText && (
+              <div className="vd-map-frame">
+                <iframe
+                  title={`${vendor.name} Google Maps location`}
+                  src={`https://www.google.com/maps?q=${mapQuery}&output=embed`}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                />
+              </div>
+            )}
           </section>
 
-          {/* GALLERY */}
-          <section className="vd-section vd-gallery-section">
-            <div className="vd-section-head">
+          <section className="vd-section vd-gallery-section" id="vd-gallery">
+            <div className="vd-section-heading">
               <div>
-                <div className="vd-section-kicker">A CLOSER LOOK</div>
-                <h2>
-                  Sweet <em>moments</em>
-                </h2>
+                <span className="vd-section-kicker">A CLOSER LOOK</span>
+                <h2>Photo <em>gallery</em></h2>
               </div>
+              <Images className="vd-heading-icon" />
             </div>
-
             <div className="vd-gallery">
-              {vendor.gallery.map((image, index) => (
+              {(vendor.gallery || []).map((image, index) => (
                 <img
                   key={`${image}-${index}`}
                   src={image}
@@ -315,71 +331,18 @@ export default function VendorDetails({ vendor, onBack, onQuote }) {
             </div>
           </section>
 
-        </main>
-
-        {/* BOOKING SIDEBAR */}
-        <aside className="vd-aside">
-          <div className="vd-book-card">
-            <div className="vd-aside-label">PLAN YOUR CELEBRATION</div>
-
-            <div className="vd-price">
-              <strong>{vendor.price}</strong>
-              <span>/ kg onwards</span>
+          <div className="vd-bottom-cta">
+            <div>
+              <span>READY TO PLAN?</span>
+              <h2>Make your celebration memorable.</h2>
+              <p>Share your event date and requirements with {vendor.name}.</p>
             </div>
-
-            <p>
-              Get a personalised estimate for your event.
-              Share your date, venue and menu preferences.
-            </p>
-
-            <button onClick={onQuote}>
-              Get a Quote <ArrowUpRight size={17} />
+            <button type="button" onClick={onQuote}>
+              Get a quote <ArrowUpRight size={16} />
             </button>
-
-            <div className="vd-aside-rule" />
-
-            <div className="vd-info-line">
-              <Clock3 />
-              <span>
-                <small>OPENING HOURS</small>
-                {vendor.hours}
-              </span>
-            </div>
-
-            <div className="vd-info-line">
-              <Phone />
-              <span>
-                <small>CONTACT NUMBER</small>
-                {vendor.phone}
-              </span>
-            </div>
-
-            <div className="vd-info-line">
-              <CalendarDays />
-              <span>
-                <small>EVENT ORDERS</small>
-                Advance booking recommended
-              </span>
-            </div>
-
-            <div className="vd-safe">
-              <ShieldCheck />
-              Your enquiry is intended for this vendor booking request.
-            </div>
           </div>
-
-          <div className="vd-tip">
-            <Sparkles />
-            <strong>A little planning tip</strong>
-            <p>
-              For large celebrations, share your estimated guest count
-              and final menu at least 7–10 days ahead.
-            </p>
-          </div>
-        </aside>
-
+        </main>
       </div>
     </div>
   );
 }
-
